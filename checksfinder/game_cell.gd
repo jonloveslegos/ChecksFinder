@@ -23,13 +23,13 @@ func _ready():
 
 func _on_button_cell_pressed() -> void:
 	if game_grid.game_state in [GameGrid.GameState.PLAYING, GameGrid.GameState.EMPTY]:
-		if (Input.is_action_just_released("flag_all") and 
+		if (Input.is_action_just_released("flag_all") and
 			game_grid.game_state == GameGrid.GameState.PLAYING
 		):
 			action_flag()
 		elif ((Input.is_action_just_released("reveal") or
 			Input.is_action_just_released("ui_accept") or
-			Input.is_action_just_released("ui_select")) and 
+			Input.is_action_just_released("ui_select")) and
 			not game_grid.has_long_tapped
 		):
 			action_reveal()
@@ -76,12 +76,12 @@ func react_to_cell_state_change() -> void:
 			panel.theme = load("res://checksfinder/ui/themes/empty.tres") as Theme
 			pressed_sound.emit(SoundType.DIG)
 	else:
-		button_cell.inner_theme_normal = "res://checksfinder/ui/themes/darkbrownborder_bottomright.tres"
-		button_cell.inner_theme_hover = "res://checksfinder/ui/themes/darkbrownborder_topleft.tres"
-		button_cell.outer_theme_normal = "res://checksfinder/ui/themes/lightbrownborder_topleft.tres"
-		button_cell.outer_theme_hover = "res://checksfinder/ui/themes/lightbrownborder_bottomright.tres"
-		button_cell.inner.theme = load(button_cell.inner_theme_normal) as Theme
-		button_cell.outer.theme = load(button_cell.outer_theme_normal) as Theme
+		button_cell.inner_theme_normal = load("res://checksfinder/ui/themes/darkbrownborder_bottomright.tres") as Theme
+		button_cell.inner_theme_hover = load("res://checksfinder/ui/themes/darkbrownborder_topleft.tres") as Theme
+		button_cell.outer_theme_normal = load("res://checksfinder/ui/themes/lightbrownborder_topleft.tres") as Theme
+		button_cell.outer_theme_hover = load("res://checksfinder/ui/themes/lightbrownborder_bottomright.tres") as Theme
+		button_cell.inner.theme = button_cell.inner_theme_normal
+		button_cell.outer.theme = button_cell.outer_theme_normal
 		match contents:
 			CellContents.BOMB:
 				panel.theme = load("res://checksfinder/ui/themes/bomb.tres") as Theme
@@ -96,7 +96,7 @@ func react_to_cell_state_change() -> void:
 				panel.theme = load("res://checksfinder/ui/themes/x_mark.tres") as Theme
 
 func count_neighbouring_bombs() -> int:
-	var count = IntRef.new()
+	var count := IntRef.new()
 	button_cell.act_on_neighbour_cells(func(cell: CellButton):
 		if cell.root_game_cell.contents == CellContents.BOMB:
 			count.value += 1
@@ -105,7 +105,7 @@ func count_neighbouring_bombs() -> int:
 	return count.value
 
 func count_neighbouring_marks() -> int:
-	var count = IntRef.new()
+	var count := IntRef.new()
 	button_cell.act_on_neighbour_cells(func(cell: CellButton):
 		if cell.root_game_cell.marked:
 			count.value += 1

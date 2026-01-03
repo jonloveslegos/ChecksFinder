@@ -42,7 +42,7 @@ func act_on_neighbour_cells(action: Callable) -> bool:
 func _gui_input(event: InputEvent) -> void:
 	if (has_focus() and (event.is_action_released("ui_accept") or
 			event.is_action_released("ui_select") or
-			event.is_action_released("flag_keyboard")) or 
+			event.is_action_released("flag_keyboard")) or
 			(is_hovered() and event.is_action_released("reveal"))):
 		pressed.emit()
 

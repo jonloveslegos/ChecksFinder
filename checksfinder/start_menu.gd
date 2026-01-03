@@ -27,6 +27,6 @@ func _on_play_online_pressed():
 		ChecksFinder.replace_scene(scene),
 		CONNECT_ONE_SHOT)
 	$ClickSound.play()
-	
+
 func _on_play_offline_pressed():
 	$ClickSound.play()
