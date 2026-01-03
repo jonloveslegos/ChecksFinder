@@ -2,9 +2,9 @@ extends HSlider
 
 @export var option_button: OptionButton
 @export var timer: Timer
-@onready var audio_bus_name = option_button.get_item_text(option_button.selected)
-@onready var _bus = AudioServer.get_bus_index(audio_bus_name)
-@onready var _volume = Archipelago.config.volume_storage
+@onready var audio_bus_name := option_button.get_item_text(option_button.selected)
+@onready var _bus := AudioServer.get_bus_index(audio_bus_name)
+@onready var _volume := ChecksFinder.config.volume_storage
 var new_value: float
 
 func _ready() -> void:

@@ -29,10 +29,10 @@ var scale: float = 1.0 :
 
 class CustomVolumeStorage:
 	signal changed_volume
-	const master = "Master"
-	const music = "Music"
-	const sound_effects = "Sound Effects"
-	var _dict = {
+	const master := "Master"
+	const music := "Music"
+	const sound_effects := "Sound Effects"
+	var _dict: Dictionary[String, float] = {
 		master: 0.75,
 		music: 1.0,
 		sound_effects: 1.0,

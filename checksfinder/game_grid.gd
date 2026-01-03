@@ -3,19 +3,19 @@ class_name GameGrid extends GridContainer
 enum GameState{
 	EMPTY, GENERATING, PLAYING, LOST, VICTORY
 }
-var game_state = GameState.EMPTY
+var game_state := GameState.EMPTY
 
 var children: Array[GameCell] = []
 var has_loss_animation_finished: bool = false
 var hovered_cell: GameCell = null
 var has_long_tapped: bool = false
-@onready var height = ChecksFinder.get_cur_height()
-@onready var width = ChecksFinder.get_cur_width()
-@onready var bombs = ChecksFinder.get_cur_bombs()
-@onready var saved_item_count = ChecksFinder.get_cur_item_count()
+@onready var height: int = ChecksFinder.get_cur_height()
+@onready var width: int = ChecksFinder.get_cur_width()
+@onready var bombs: int = ChecksFinder.get_cur_bombs()
+@onready var saved_item_count: int = ChecksFinder.get_cur_item_count()
 @warning_ignore("integer_division")
-@onready var mine_count = min(bombs, width*height/5)
-@onready var current_location_index = ChecksFinder.cur_location_index
+@onready var mine_count := mini(bombs, width*height/5)
+@onready var current_location_index: int = ChecksFinder.cur_location_index
 @export var recursive_delay: float = 0.09
 @export var end_screen_delay_win: float = 0.9
 @export var end_screen_delay_loss: float = 0.9
@@ -32,7 +32,7 @@ var marked_count = 0:
 func _ready() -> void:
 	columns = width
 	for i in range(width * height):
-		var cell = load("res://checksfinder/Game Cell.tscn").instantiate() as GameCell
+		var cell := load("res://checksfinder/Game Cell.tscn").instantiate() as GameCell
 		add_child(cell)
 		cell.index = i
 		children.append(cell)
@@ -42,15 +42,15 @@ func _ready() -> void:
 		cell.game_grid = self
 		cell.draw.connect(func():
 			if height > 16:
-				var font_size = 50
-				var font_size_diff = 2
-				var height_inc = 17
+				var font_size := 50
+				var font_size_diff := 2
+				var height_inc := 17
 				cell.label.position.y += 1.0
 				while height_inc <= height:
 					font_size -= font_size_diff
 					if height_inc > 19:
 						font_size_diff -= 1
-						font_size_diff = max(font_size_diff, 0)
+						font_size_diff = maxi(font_size_diff, 0)
 					else:
 						font_size_diff += 1
 					height_inc += 1
@@ -72,12 +72,13 @@ func _input(event: InputEvent) -> void:
 	if focus_owner is CellButton:
 		if event is InputEventMouseButton:
 			focus_owner.release_focus()
-	if event is InputEventScreenTouch and event.index == 0:
-		if event.is_pressed() and not has_long_tapped and timer.is_stopped():
-			timer.start()
-		else:
-			has_long_tapped = false
-			timer.stop()
+	if event is InputEventScreenTouch:
+		if event.index == 0:
+			if event.is_pressed() and not has_long_tapped and timer.is_stopped():
+				timer.start()
+			else:
+				has_long_tapped = false
+				timer.stop()
 
 func _on_timer_timeout() -> void:
 	has_long_tapped = true
@@ -91,14 +92,14 @@ func _on_game_cell_revealed(game_cell: GameCell) -> void:
 		game_cell.act_on_neighbour_cells(func(cell: CellButton):
 			cell.root_game_cell.contents = GameCell.CellContents.NUMBER
 			return true)
-		for _i in range(mine_count):
-			while true:
-				var x = randi_range(0, width-1)
-				var y = randi_range(0, height-1)
-				var rnd_cell = children[y*width + x]
-				if rnd_cell.contents == GameCell.CellContents.UNSET:
-					rnd_cell.contents = GameCell.CellContents.BOMB
-					break
+		var placed_mines := 0
+		while placed_mines < mine_count:
+			var x := randi_range(0, width-1)
+			var y := randi_range(0, height-1)
+			var rnd_cell := children[y*width + x]
+			if rnd_cell.contents == GameCell.CellContents.UNSET:
+				rnd_cell.contents = GameCell.CellContents.BOMB
+				placed_mines += 1
 		for cell in children:
 			if cell.contents == GameCell.CellContents.UNSET:
 				cell.contents = GameCell.CellContents.NUMBER

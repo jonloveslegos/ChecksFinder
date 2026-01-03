@@ -13,6 +13,6 @@ func _ready():
 
 func _on_wrapped_button_pressed() -> void:
 	wrapped_button_pressed.emit()
-	
+
 func inner_grab_focus():
 	button.grab_focus()

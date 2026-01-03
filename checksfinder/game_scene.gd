@@ -26,7 +26,7 @@ class_name GameScene extends PanelContainer
 @export var exit: ButtonWrapper
 
 func number_to_text(number: int, digit_count: int) -> String:
-	var _str = str(number)
+	var _str := str(number)
 	while _str.length() < digit_count:
 		_str = '0' + _str
 	return _str
