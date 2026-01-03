@@ -59,10 +59,8 @@ func _ready():
 	Archipelago.on_attach_console.connect(func():
 		if (Archipelago.status == Archipelago.APStatus.DISCONNECTED
 				and ChecksFinder.status != ChecksFinder.CFStatus.START_MENU):
-			Archipelago.output_console.add_line(
-					user_reminder_to_connect
-				)
-			)
+			Archipelago.output_console.add(BaseConsole.make_text(user_reminder_to_connect))
+		)
 	Archipelago.connected.connect(_on_connected)
 	Archipelago.remove_location.connect(_on_removed_location)
 	Archipelago.disconnected.connect(_on_disconnected)
