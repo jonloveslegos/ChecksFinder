@@ -9,7 +9,7 @@ func _ready():
 	ChecksFinder.status = ChecksFinder.CFStatus.CONNECTING
 	if (Archipelago.status == Archipelago.APStatus.DISCONNECTED
 			and Archipelago.output_console):
-		Archipelago.output_console.add_line(ChecksFinder.user_reminder_to_connect)
+		Archipelago.output_console.add(BaseConsole.make_text(ChecksFinder.user_reminder_to_connect))
 	elif not ChecksFinder.is_os_mobile():
 		Archipelago.open_console()
 	go_to_game.call_deferred()
